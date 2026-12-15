@@ -4,5 +4,7 @@
  * @returns {string} the price with a decimal point
  */
 export function formatPrice(cents) {
-  return `${Math.floor(cents / 100)}.${cents % 100}`;
+  const sign = cents < 0 ? '-' : '';
+  const amount = Math.abs(cents);
+  return `${sign}${Math.floor(amount / 100)}.${amount % 100}`;
 }
