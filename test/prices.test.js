@@ -10,6 +10,10 @@ test('formatPrice throws a RangeError for a value that is not whole cents', () =
   assert.throws(() => formatPrice(12.5), RangeError);
 });
 
+test('formatPrice names the bad value in the RangeError message', () => {
+  assert.throws(() => formatPrice(12.5), { message: /12\.5/ });
+});
+
 test('formatPrice throws a RangeError for NaN', () => {
   assert.throws(() => formatPrice(NaN), RangeError);
 });
