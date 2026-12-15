@@ -4,5 +4,5 @@
  * @returns {string} the price with a decimal point
  */
 export function formatPrice(cents) {
-  return `${Math.floor(cents / 100)}.${cents % 100}`;
+  return `${Math.floor(cents / 100)}.${String(cents % 100).padStart(2, '0')}`;
 }
